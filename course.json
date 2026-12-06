@@ -8,7 +8,7 @@
     "개발에 필요한 개념을 이해하고 문제를 작은 작업으로 나눠요.",
     "제시된 설계와 코드를 비교하고 수정해요. 실행 결과와 테스트로 검증해요."
   ],
-  "scope_note": "현재 Java·Git·터미널·화면 기초와 Docker·nginx 웹서버·MySQL·PostgreSQL·H2·객체지향 원리 실습, 해시·비밀번호 저장·서명 같은 JDK 보안 기초, HTTP 연결 재사용과 캐시 검증, 다른 출처 요청을 허락하는 CORS, 스프링 컨테이너로 객체를 조립하는 Spring DI 기초, 스프링 부트 컨트롤러로 요청에 응답하고 잘못된 입력을 거절하는 Spring Boot 웹 기초, MySQL·PostgreSQL 엔진 차이와 버전 열·재시도, JPA 엔티티·조회 횟수와 @Transactional 경계·낙관적 락를 제공해요. JPA·Spring Security는 후속 확장으로 계획하고 있어요. React·Tailwind는 기초만 다뤄요.",
+  "scope_note": "현재 Java·Git·터미널·화면 기초와 Docker·nginx 웹서버·MySQL·PostgreSQL·H2·객체지향 원리 실습, 해시·비밀번호 저장·서명 같은 JDK 보안 기초, HTTP 연결 재사용과 캐시 검증, 다른 출처 요청을 허락하는 CORS, 스프링 컨테이너로 객체를 조립하는 Spring DI 기초, 스프링 부트 컨트롤러로 요청에 응답하고 잘못된 입력을 거절하는 Spring Boot 웹 기초, MySQL·PostgreSQL 엔진 차이와 버전 열·재시도, JPA 엔티티·조회 횟수와 @Transactional 경계·낙관적 락, nginx 운영 설정과 컨테이너 자원 한도를 제공해요. JPA·Spring Security는 후속 확장으로 계획하고 있어요. React·Tailwind는 기초만 다뤄요.",
   "repository": "jhs512/mq3-course-redesigned-java-backend",
   "lessons": [
     {
@@ -796,6 +796,21 @@
       "challenge_task": "stp_8dd552db-4789-4918-9338-70688c9777a1"
     },
     {
+      "id": "lsn_cc0deb71-17c6-495f-ad0b-390441935f8f",
+      "title": "Nginx 운영 설정 · 느린 앱 앞에서 무엇이 기다리나요",
+      "repository": "jhs512/mq3-lesson-redesigned-web-proxy-operations",
+      "revision": "web-proxy-operations-1",
+      "sha256": "7fcb9ccd6796d945b416d1f72f629988e84950ae6d6ed506c2e64f42f088e1fd",
+      "prerequisites": [
+        "lsn_5affa8ce-20ee-4fc6-95f3-1683d0a9e3b7",
+        "lsn_5ecb8291-7155-40fe-8b9e-b5f322970139"
+      ],
+      "required": false,
+      "review_enabled": false,
+      "category": "network",
+      "challenge_task": "stp_f1cee451-e951-4791-8a26-510129acfdd3"
+    },
+    {
       "id": "lsn_7ad9f1eb-834a-4ace-9e98-7bb4d61cbb23",
       "title": "Spring Boot · 요청 하나에 응답 하나",
       "repository": "jhs512/mq3-lesson-redesigned-spring-boot-first",
@@ -954,6 +969,21 @@
       "review_enabled": false,
       "category": "docker",
       "challenge_task": "stp_72bd6932-460d-47a4-823c-15bc21b83b98"
+    },
+    {
+      "id": "lsn_64674c13-25ff-4f64-a97b-f6e9e8d49290",
+      "title": "컨테이너 자원 · 한도를 넘으면 무슨 일이",
+      "repository": "jhs512/mq3-lesson-redesigned-docker-resource-limits",
+      "revision": "docker-resource-limits-1",
+      "sha256": "28feac72166fdffff60260e0f22d19875c9e2bf3ed966f6071a3f78cde1ce88f",
+      "prerequisites": [
+        "lsn_84b8abf5-848d-4177-96df-69d8aca2cfea",
+        "lsn_bdbee054-9470-4e9f-bcea-155ea94edc3d"
+      ],
+      "required": false,
+      "review_enabled": false,
+      "category": "docker",
+      "challenge_task": "stp_5183b46b-e5cb-4eb9-b078-b0ae7a97e2f9"
     },
     {
       "id": "lsn_672c82f5-f87b-443d-943a-27381434bba0",
@@ -1124,6 +1154,17 @@
     }
   ],
   "change_history": [
+    {
+      "at": "2026-12-06T22:22:08Z",
+      "summary": "Nginx 운영 설정 수업과 컨테이너 자원 한도 수업을 추가했어요.",
+      "reason": "이슈 #30(#10 분할)으로 웹서버·Docker 수업 다음 단계의 인프라 심화 선택 수업 두 개를 만들었어요.",
+      "details": [
+        "Nginx 운영 설정: upstream 묶음과 down, proxy_read_timeout과 504, 버퍼링과 첫 바이트 시간, nginx -t 뒤 reload가 받던 요청을 끊지 않는 것을 6단계로 다뤄요.",
+        "컨테이너 자원: 메모리 한도 초과(OOMKilled, 종료 코드 137), CPU 한도와 처리 시간, 같은 베이스와 레이어 순서로 이미지 레이어를 함께 쓰는 것을 6단계로 다뤄요.",
+        "모두 실제 Docker·nginx의 기록·종료 코드·이미지 레이어로 채점해요. 새 플레이어가 필요하지 않아요.",
+        "기존 수업의 순서·문제·학습 기록은 그대로예요."
+      ]
+    },
     {
       "at": "2026-12-06T21:45:07Z",
       "summary": "JPA와 트랜잭션 경계 수업 세 개를 추가했어요.",
@@ -2860,6 +2901,36 @@
         "모든 스텝을 spring-boot-jpa 4.2.0 묶음(H2 메모리 DB)으로 실행해요. 예외가 난 뒤 DB에 남은 메모와, 좋아요 수·버전 값을 다시 읽어 채점해요. 두 사람의 저장 순서는 준비 코드가 정해 둬요."
       ],
       "question": "@Transactional을 붙였는데도 실패한 저장이 남았다면, 무엇부터 의심할까요?"
+    },
+    "lsn_cc0deb71-17c6-495f-ad0b-390441935f8f": {
+      "learn": [
+        "upstream 묶음, 점검할 앱 내리기, 읽기 대기 시간, 버퍼링, 검사 후 반영을 다뤄요."
+      ],
+      "challenge": "마지막 도전에서 점검 중에도 보고서가 제대로 오게 두 곳을 고치세요.",
+      "scenario": [
+        "앱 두 개에 나누고 한쪽 내리기",
+        "느린 앱의 답을 기다리고 전달하기",
+        "받던 요청을 끊지 않고 반영하기"
+      ],
+      "constraints": [
+        "실제 Docker Desktop과 nginx 1.28, busybox 앱을 사용해요. 앱은 PC에 공개하지 않고 앞 서버만 127.0.0.1의 빈 포트에 연결해요."
+      ],
+      "question": "뒤 앱이 느리거나 멈추면 앞 서버와 손님은 각각 무엇을 기다릴까요?"
+    },
+    "lsn_64674c13-25ff-4f64-a97b-f6e9e8d49290": {
+      "learn": [
+        "메모리 한도와 OOM(137), CPU 한도와 처리 시간, 이미지 레이어 공유를 다뤄요."
+      ],
+      "challenge": "마지막 도전에서 사진 작업이 끝까지 돌고 도구 레이어를 함께 쓰게 두 곳을 고치세요.",
+      "scenario": [
+        "메모리 한도를 넘으면",
+        "CPU 한도는 느리게 해요",
+        "레이어를 함께 쓰는 조건"
+      ],
+      "constraints": [
+        "실제 Docker Desktop과 busybox 작업을 사용해요. 포트를 열지 않고, 이 문제의 프로젝트 이름으로만 컨테이너와 이미지를 만들어요."
+      ],
+      "question": "같은 컨테이너인데 메모리 한도와 CPU 한도를 넘으면 왜 결과가 다를까요?"
     }
   }
 }
