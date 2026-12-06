@@ -8,7 +8,7 @@
     "개발에 필요한 개념을 이해하고 문제를 작은 작업으로 나눠요.",
     "제시된 설계와 코드를 비교하고 수정해요. 실행 결과와 테스트로 검증해요."
   ],
-  "scope_note": "현재 Java·Git·터미널·화면 기초와 Docker·nginx 웹서버·MySQL·PostgreSQL·H2·객체지향 원리 실습, 해시·비밀번호 저장·서명 같은 JDK 보안 기초, HTTP 연결 재사용과 캐시 검증, 다른 출처 요청을 허락하는 CORS, 스프링 컨테이너로 객체를 조립하는 Spring DI 기초, 스프링 부트 컨트롤러로 요청에 응답하고 잘못된 입력을 거절하는 Spring Boot 웹 기초, MySQL·PostgreSQL 엔진 차이와 버전 열·재시도, JPA 엔티티·조회 횟수와 @Transactional 경계·낙관적 락, nginx 운영 설정과 컨테이너 자원 한도를 제공해요. JPA·Spring Security는 후속 확장으로 계획하고 있어요. React·Tailwind는 기초만 다뤄요.",
+  "scope_note": "현재 Java·Git·터미널·화면 기초와 Docker·nginx 웹서버·MySQL·PostgreSQL·H2·객체지향 원리 실습, 해시·비밀번호 저장·서명 같은 JDK 보안 기초, HTTP 연결 재사용과 캐시 검증, 스프링 컨테이너로 객체를 조립하는 Spring DI 기초, 스프링 부트 컨트롤러로 요청에 응답하고 잘못된 입력을 거절하는 Spring Boot 웹 기초, MySQL·PostgreSQL 엔진 차이와 버전 열·재시도, JPA 엔티티·조회 횟수와 @Transactional 경계·낙관적 락, nginx 운영 설정과 컨테이너 자원 한도를 제공해요. JPA·Spring Security는 후속 확장으로 계획하고 있어요. React·Tailwind는 기초만 다뤄요.",
   "repository": "jhs512/mq3-course-redesigned-java-backend",
   "lessons": [
     {
@@ -708,20 +708,6 @@
       "challenge_task": "stp_da64457f-9691-43eb-944c-4a19dad1f01b"
     },
     {
-      "id": "lsn_7741efe8-1e3d-4c90-b291-9282909d57ef",
-      "title": "CORS · 서버는 응답했는데 브라우저가 막아요",
-      "repository": "jhs512/mq3-lesson-redesigned-cors-origins",
-      "revision": "cors-origins-1",
-      "sha256": "01e595706f31590b974f1daffc0b590455a5719a50745c50a0d991a374f4f2c7",
-      "prerequisites": [
-        "lsn_db1c960e-e6b9-4608-a397-5ec4d417a5da"
-      ],
-      "required": false,
-      "review_enabled": false,
-      "category": "network",
-      "challenge_task": "stp_37ecf29c-fe89-407b-bc8c-1da63710914e"
-    },
-    {
       "id": "lsn_e178b46f-577e-4ce1-9f70-e6624ec68403",
       "title": "GitLab CI/CD · 검사와 산출물을 자동으로 이어 가요",
       "repository": "jhs512/mq3-lesson-redesigned-gitlab-ci",
@@ -1154,6 +1140,16 @@
     }
   ],
   "change_history": [
+    {
+      "at": "2026-12-06T23:08:00Z",
+      "summary": "앱 호환을 위해 CORS 수업을 일시 제외했어요.",
+      "reason": "CORS 수업은 새 실행 형식(수업 형식 5)을 써서, v0.1.0-build.203 이하 앱이 Java 과정 업데이트 전체를 받지 못했어요.",
+      "details": [
+        "「CORS · 서버는 응답했는데 브라우저가 막아요」를 과정 목록·예고에서 잠시 뺐어요. 수업 저장소와 태그 cors-origins-1은 그대로예요.",
+        "학습 기록은 지워지지 않아요. 같은 버전으로 다시 넣으면 진도와 초안이 그대로 보여요.",
+        "모르는 형식의 수업만 건너뛰는 앱이 퍼지면 다시 넣어요. 다른 수업의 순서·문제·학습 기록은 그대로예요."
+      ]
+    },
     {
       "at": "2026-12-06T22:22:08Z",
       "summary": "Nginx 운영 설정 수업과 컨테이너 자원 한도 수업을 추가했어요.",
@@ -2781,21 +2777,6 @@
         "앞 세 스텝은 JDK 25 단일 파일로, 뒤 네 스텝은 spring-context 7.1.0 묶음으로 실행해요. Boot·웹·DB는 쓰지 않아요."
       ],
       "question": "서비스 안에서 new로 저장소를 만들면 무엇이 곤란할까요?"
-    },
-    "lsn_7741efe8-1e3d-4c90-b291-9282909d57ef": {
-      "learn": [
-        "CORS(Access-Control-Allow-Origin, 미리 묻는 요청)와 그 한계를 다뤄요."
-      ],
-      "challenge": "다른 출처의 메모 API를 화면이 읽고 저장할 수 있게 하고, 관리 주소는 서버에서 지켜요.",
-      "scenario": [
-        "서버가 답해도 브라우저가 막을 수 있어요.",
-        "미리 묻는 요청에 허락할 메서드와 헤더로 답해요.",
-        "CORS는 서버를 지키지 않아요."
-      ],
-      "constraints": [
-        "실제 Chromium으로 루프백의 두 출처를 열어요. 서버가 받은 요청은 메서드·경로·Origin·상태로 기록돼요."
-      ],
-      "question": "서버가 200으로 답했는데 왜 화면은 불러오지 못했을까요?"
     },
     "lsn_7ad9f1eb-834a-4ace-9e98-7bb4d61cbb23": {
       "learn": [
