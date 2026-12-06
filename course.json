@@ -8,7 +8,7 @@
     "개발에 필요한 개념을 이해하고 문제를 작은 작업으로 나눠요.",
     "제시된 설계와 코드를 비교하고 수정해요. 실행 결과와 테스트로 검증해요."
   ],
-  "scope_note": "현재 Java·Git·터미널·화면 기초와 Docker·nginx 웹서버·MySQL·PostgreSQL·H2·객체지향 원리 실습, 해시·비밀번호 저장·서명 같은 JDK 보안 기초, HTTP 연결 재사용과 캐시 검증, 스프링 컨테이너로 객체를 조립하는 Spring DI 기초, 스프링 부트 컨트롤러로 요청에 응답하고 잘못된 입력을 거절하는 Spring Boot 웹 기초, MySQL·PostgreSQL 엔진 차이와 버전 열·재시도, JPA 엔티티·조회 횟수와 @Transactional 경계·낙관적 락, nginx 운영 설정과 컨테이너 자원 한도, REST 저장(201·404·204)과 실제 요청 API 테스트를 제공해요. JPA·Spring Security는 후속 확장으로 계획하고 있어요. React·Tailwind는 기초만 다뤄요.",
+  "scope_note": "현재 Java·Git·터미널·화면 기초와 Docker·nginx 웹서버·MySQL·PostgreSQL·H2·객체지향 원리 실습, 해시·비밀번호 저장·서명 같은 JDK 보안 기초, HTTP 연결 재사용과 캐시 검증, 스프링 컨테이너로 객체를 조립하는 Spring DI 기초, 스프링 부트 컨트롤러로 요청에 응답하고 잘못된 입력을 거절하는 Spring Boot 웹 기초, MySQL·PostgreSQL 엔진 차이와 버전 열·재시도, JPA 엔티티·조회 횟수와 @Transactional 경계·낙관적 락, nginx 운영 설정과 컨테이너 자원 한도, REST 저장(201·404·204)과 실제 요청 API 테스트, Node 이벤트 루프와 역압·대기 상한을 제공해요. JPA·Spring Security는 후속 확장으로 계획하고 있어요. React·Tailwind는 기초만 다뤄요.",
   "repository": "jhs512/mq3-course-redesigned-java-backend",
   "lessons": [
     {
@@ -1168,9 +1168,49 @@
       "category": "frontend",
       "track": "basic",
       "challenge_task": "stp_480bb9ad-92f4-430d-b36e-47588d9f00d4"
+    },
+    {
+      "id": "lsn_3d40b780-3dd0-4e69-b1a0-1e753a264d31",
+      "title": "이벤트 루프 · 먼저 적은 코드가 먼저 실행되지 않아요",
+      "repository": "jhs512/mq3-lesson-redesigned-node-event-loop",
+      "revision": "node-event-loop-1",
+      "sha256": "08500e2166b2e1024b8bb407af7240e8542f160a02f6ef84f1133563dadf0980",
+      "prerequisites": [
+        "lsn_3edd1620-d43f-4e21-a4a4-634a86d4c911"
+      ],
+      "required": false,
+      "review_enabled": false,
+      "category": "network",
+      "challenge_task": "stp_e7093f14-5022-44d0-b97a-13ebaf5e9181"
+    },
+    {
+      "id": "lsn_2f1afc7c-b798-4f7d-9154-b5d3ad6225b7",
+      "title": "역압과 대기 상한 · 받는 쪽이 느릴 때",
+      "repository": "jhs512/mq3-lesson-redesigned-node-backpressure",
+      "revision": "node-backpressure-1",
+      "sha256": "fdbcd635d12ef6e66c80c05dbb60a8e5c62130503c5cee405b491ddcd4ce5c25",
+      "prerequisites": [
+        "lsn_3d40b780-3dd0-4e69-b1a0-1e753a264d31",
+        "lsn_3edd1620-d43f-4e21-a4a4-634a86d4c911"
+      ],
+      "required": false,
+      "review_enabled": false,
+      "category": "network",
+      "challenge_task": "stp_d12062ba-9f63-4dfa-b59a-f4849222af1a"
     }
   ],
   "change_history": [
+    {
+      "at": "2026-12-06T23:45:37Z",
+      "summary": "Node 이벤트 루프와 역압 수업 2개를 추가했어요.",
+      "reason": "이슈 #33(#10 분할)으로 기존 Node 실행만 쓰는 서버 실행 심화 선택 수업을 만들었어요.",
+      "details": [
+        "이벤트 루프: 동기 코드·setTimeout·await와 Promise·process.nextTick의 실행 순서와 긴 동기 작업 나누기를 6단계로 다뤄요.",
+        "역압과 대기 상한: write() 반환값, drain 기다리기, 동시 실행 수 제한, 실패해도 자리 돌려주기, 대기열 상한 초과 거절을 6단계로 다뤄요.",
+        "모두 기존 Node 한 파일 실행으로 채점해요. 시간을 재지 않고 출력 순서·바이트 수·거절 수로 판정해요. 새 플레이어가 필요하지 않아요.",
+        "기존 수업의 순서·문제·학습 기록은 그대로예요. 새 수업은 과정 맨 끝에 붙여요."
+      ]
+    },
     {
       "at": "2026-12-06T23:33:23Z",
       "summary": "REST 저장과 API 테스트 수업 두 개를 추가했어요.",
@@ -2984,6 +3024,36 @@
         "모든 스텝을 spring-boot-web 4.2.0과 H2 2.4.240 묶음으로 실행해요. 검사 코드가 정상 앱과 버그를 심은 앱을 차례로 켜고, 같은 테스트를 실제 요청으로 돌려요."
       ],
       "question": "모든 앱에서 통과하는 테스트는 무엇을 지켜 줄까요?"
+    },
+    "lsn_3d40b780-3dd0-4e69-b1a0-1e753a264d31": {
+      "learn": [
+        "Node 이벤트 루프에서 동기 코드·setTimeout·await와 Promise·process.nextTick이 실행되는 순서와 긴 동기 작업이 막는 것을 다뤄요."
+      ],
+      "challenge": "먼저 적은 코드가 먼저 실행된다고 믿었다가 틀리는 지점을 출력 순서로 찾아 한 곳씩 고쳐요.",
+      "scenario": [
+        "0ms 타이머도 지금 코드가 끝난 뒤에 실행돼요.",
+        "await 뒤, Promise, nextTick이 타이머보다 먼저예요.",
+        "긴 계산은 나눠야 다른 콜백이 끼어들어요."
+      ],
+      "constraints": [
+        "실제 Node로 JavaScript 파일 하나를 실행해요. 시간을 재지 않고 출력 순서만 비교해요."
+      ],
+      "question": "0ms 타이머로 예약한 일은 정말 곧바로 실행될까요?"
+    },
+    "lsn_2f1afc7c-b798-4f7d-9154-b5d3ad6225b7": {
+      "learn": [
+        "받는 쪽이 느릴 때 쓰기를 멈추는 역압(write의 false와 drain)과, 동시 실행 수 제한·대기열 상한으로 기다림의 양을 묶는 방법을 다뤄요."
+      ],
+      "challenge": "보내는 쪽이 받는 쪽 속도를 무시하면 메모리에 쌓이고, 요청을 모두 받아들이면 줄이 끝없이 길어지는 것을 숫자로 보고 고쳐요.",
+      "scenario": [
+        "write가 false면 drain까지 기다려요.",
+        "동시 실행은 세마포어로 2개까지만.",
+        "줄이 가득 차면 바로 거절해요."
+      ],
+      "constraints": [
+        "실제 Node로 JavaScript 파일 하나를 실행해요. 느린 받는 쪽은 조각마다 이벤트 루프를 한 바퀴 도는 모형이라 결과가 늘 같아요."
+      ],
+      "question": "받는 쪽이 느린데 보내는 쪽이 계속 보내면 그 데이터는 어디에 있을까요?"
     }
   }
 }
