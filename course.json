@@ -8,7 +8,7 @@
     "개발에 필요한 개념을 이해하고 문제를 작은 작업으로 나눠요.",
     "제시된 설계와 코드를 비교하고 수정해요. 실행 결과와 테스트로 검증해요."
   ],
-  "scope_note": "현재 Java·Git·터미널·화면 기초와 Docker·nginx 웹서버·MySQL·PostgreSQL·H2·객체지향 원리 실습, 해시·비밀번호 저장·서명 같은 JDK 보안 기초, HTTP 연결 재사용과 캐시 검증, 스프링 컨테이너로 객체를 조립하는 Spring DI 기초, 스프링 부트 컨트롤러로 요청에 응답하고 잘못된 입력을 거절하는 Spring Boot 웹 기초, MySQL·PostgreSQL 엔진 차이와 버전 열·재시도, JPA 엔티티·조회 횟수와 @Transactional 경계·낙관적 락, nginx 운영 설정과 컨테이너 자원 한도, REST 저장(201·404·204)과 실제 요청 API 테스트, Node 이벤트 루프와 역압·대기 상한, Spring Security 인증·인가와 세션·CSRF·CORS를 제공해요. JPA·Spring Security는 후속 확장으로 계획하고 있어요. React·Tailwind는 기초만 다뤄요.",
+  "scope_note": "현재 Java·Git·터미널·화면 기초와 Docker·nginx 웹서버·MySQL·PostgreSQL·H2·객체지향 원리 실습, 해시·비밀번호 저장·서명 같은 JDK 보안 기초, HTTP 연결 재사용과 캐시 검증, 스프링 컨테이너로 객체를 조립하는 Spring DI 기초, 스프링 부트 컨트롤러로 요청에 응답하고 잘못된 입력을 거절하는 Spring Boot 웹 기초, MySQL·PostgreSQL 엔진 차이와 버전 열·재시도, JPA 엔티티·조회 횟수와 @Transactional 경계·낙관적 락, nginx 운영 설정과 컨테이너 자원 한도, REST 저장(201·404·204)과 실제 요청 API 테스트, Node 이벤트 루프와 역압·대기 상한, Spring Security 인증·인가와 세션·CSRF·CORS, SSE 재연결과 WebSocket·STOMP 실시간 통신을 제공해요. JPA·Spring Security는 후속 확장으로 계획하고 있어요. React·Tailwind는 기초만 다뤄요.",
   "repository": "jhs512/mq3-course-redesigned-java-backend",
   "lessons": [
     {
@@ -708,6 +708,22 @@
       "challenge_task": "stp_da64457f-9691-43eb-944c-4a19dad1f01b"
     },
     {
+      "id": "lsn_b6909a58-fd18-4a9c-ad80-86ecaa715a23",
+      "title": "SSE · 서버가 먼저 보내는 한 줄",
+      "repository": "jhs512/mq3-lesson-redesigned-sse-reconnect",
+      "revision": "sse-reconnect-1",
+      "sha256": "9be506f264a29bbc871dfcea594f7b5696bbb3a9f622ee5f566460aa4c292f3e",
+      "prerequisites": [
+        "lsn_1d4a522c-3b39-450f-a2c8-6c63cc883e45",
+        "lsn_3edd1620-d43f-4e21-a4a4-634a86d4c911",
+        "lsn_db1c960e-e6b9-4608-a397-5ec4d417a5da"
+      ],
+      "required": false,
+      "review_enabled": false,
+      "category": "network",
+      "challenge_task": "stp_533dcef1-43ed-46d8-a7ed-8621266894b2"
+    },
+    {
       "id": "lsn_e178b46f-577e-4ce1-9f70-e6624ec68403",
       "title": "GitLab CI/CD · 검사와 산출물을 자동으로 이어 가요",
       "repository": "jhs512/mq3-lesson-redesigned-gitlab-ci",
@@ -825,6 +841,36 @@
       "review_enabled": false,
       "category": "spring",
       "challenge_task": "stp_db970f94-f3b5-4ef8-9647-20191552b660"
+    },
+    {
+      "id": "lsn_f5a3a0cb-9694-4f75-a1ab-a64bbc95da6b",
+      "title": "WebSocket · 한 연결로 주고받기",
+      "repository": "jhs512/mq3-lesson-redesigned-websocket-basics",
+      "revision": "websocket-basics-1",
+      "sha256": "054d676d59c95f0588c0e6e261b828286d53b6233c83801d62a1165c76227b60",
+      "prerequisites": [
+        "lsn_7ad9f1eb-834a-4ace-9e98-7bb4d61cbb23",
+        "lsn_b6909a58-fd18-4a9c-ad80-86ecaa715a23",
+        "lsn_3edd1620-d43f-4e21-a4a4-634a86d4c911"
+      ],
+      "required": false,
+      "review_enabled": false,
+      "category": "spring",
+      "challenge_task": "stp_873f007c-5d15-475d-bf1b-eb2b77ce4c7c"
+    },
+    {
+      "id": "lsn_e52f36a1-8e91-445f-bf19-d9e3ad444d4a",
+      "title": "STOMP · 목적지와 구독",
+      "repository": "jhs512/mq3-lesson-redesigned-stomp-destinations",
+      "revision": "stomp-destinations-1",
+      "sha256": "b3698a11b0f00ab26423e300772e4f6a5e1f97312450fc6a0244940133e1acd5",
+      "prerequisites": [
+        "lsn_f5a3a0cb-9694-4f75-a1ab-a64bbc95da6b"
+      ],
+      "required": false,
+      "review_enabled": false,
+      "category": "spring",
+      "challenge_task": "stp_dee86582-cf2c-4d1b-883e-88c97de69a01"
     },
     {
       "id": "lsn_9479f3df-94a1-4c1a-b87a-d86761c9860a",
@@ -1245,6 +1291,16 @@
     }
   ],
   "change_history": [
+    {
+      "at": "2026-12-07T01:52:15Z",
+      "summary": "SSE와 WebSocket·STOMP 실시간 수업 세 개를 추가했어요.",
+      "reason": "이슈 #32(#10 분할)로 서버가 먼저 보내는 SSE와, 한 연결로 주고받는 WebSocket·STOMP를 실제 연결로 다루는 실시간 통신 선택 수업을 만들었어요.",
+      "details": [
+        "SSE 수업은 JDK만으로 알림 한 줄 수신, 끊긴 뒤 재연결, Last-Event-ID 재전송, 번호로 빠짐·중복 판정을 다뤄요.",
+        "WebSocket 수업은 한 연결로 주고받기, 여러 연결에 방송, 연결 종료 처리를 spring-websocket 묶음으로 다뤄요.",
+        "STOMP 수업은 WebSocket 위의 목적지·구독과 메시지 권한을 다뤄요."
+      ]
+    },
     {
       "at": "2026-12-07T01:10:00Z",
       "summary": "역압 수업의 「drain까지 기다리기」 스텝에서 코드 흐름 보기를 껐어요.",
@@ -3165,6 +3221,51 @@
         "모든 스텝을 spring-boot-web과 spring-boot-security 4.2.0 묶음으로 실행해요. 같은 프로그램 안의 검사 코드가 쿠키 저장소를 가진 브라우저를 흉내 내요. 실제 브라우저와 DB는 쓰지 않아요."
       ],
       "question": "내가 로그인한 브라우저로 다른 사이트를 열면, 그 사이트가 내 서버에 보낸 요청에도 내 쿠키가 실릴까요?"
+    },
+    "lsn_b6909a58-fd18-4a9c-ad80-86ecaa715a23": {
+      "learn": [
+        "SSE(Server-Sent Events)로 서버가 먼저 알림을 보내고, 끊긴 뒤 다시 이어 받는 법을 다뤄요."
+      ],
+      "challenge": "주문 알림 서버가 열어 둔 응답에 알림을 쓰고, 클라이언트가 끊겨도 놓친 알림까지 받게 고쳐요.",
+      "scenario": [
+        "응답 하나를 열어 두고 이벤트를 계속 받아요.",
+        "끊기면 다시 연결하고, 204면 멈춰요.",
+        "Last-Event-ID와 번호로 놓친 알림을 찾아요."
+      ],
+      "constraints": [
+        "실제 JDK 25의 HttpServer·HttpClient로 루프백 빈 포트에서 실행해요. 끊김과 재연결은 입력에 적은 순서대로 일어나요."
+      ],
+      "question": "클라이언트가 묻지 않아도 서버가 먼저 알림을 보내려면 연결을 어떻게 써야 할까요?"
+    },
+    "lsn_f5a3a0cb-9694-4f75-a1ab-a64bbc95da6b": {
+      "learn": [
+        "WebSocket으로 한 연결에서 서버와 클라이언트가 언제든 주고받는 법을 다뤄요."
+      ],
+      "challenge": "대화방 서버가 글을 돌려주고, 모두에게 방송하고, 나간 사람을 정리하게 고쳐요.",
+      "scenario": [
+        "한 연결로 여러 번 주고받아요.",
+        "연결마다 상태를 따로 둬요.",
+        "닫힌 연결을 빼야 방송이 안전해요."
+      ],
+      "constraints": [
+        "스프링 부트 4.2와 spring-websocket 묶음을 컴파일해 실행해요. 준비된 웹소켓 클라이언트가 입력에 적은 순서대로 움직여요."
+      ],
+      "question": "SSE는 서버만 보낼 수 있었는데, 클라이언트도 같은 연결로 보내려면 무엇이 달라야 할까요?"
+    },
+    "lsn_e52f36a1-8e91-445f-bf19-d9e3ad444d4a": {
+      "learn": [
+        "웹소켓 위의 STOMP로 목적지를 구독하고, 서버가 목적지마다 글을 나눠 주는 법을 다뤄요."
+      ],
+      "challenge": "대화방을 목적지로 나누고, 서버 코드를 거치게 하고, 아무나 보낼 수 없게 막아요.",
+      "scenario": [
+        "STOMP는 웹소켓 글 안의 약속이에요.",
+        "/app은 서버 코드, /topic은 브로커예요.",
+        "프레임을 명령과 목적지로 막아요."
+      ],
+      "constraints": [
+        "스프링 부트 4.2와 spring-websocket 묶음을 컴파일해 실행해요. 준비된 클라이언트가 웹소켓 위로 STOMP 프레임을 보내요."
+      ],
+      "question": "연결 명단을 직접 돌리지 않고, 「이 목적지를 듣는 사람에게」 보내려면 무엇이 필요할까요?"
     }
   }
 }
